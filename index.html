@@ -201,6 +201,21 @@ svg{display:block}
 .v4-flow-art svg,.v4-flow-art canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
 .fl-div{stroke:#fff;stroke-width:1.5;opacity:.95}
 .v4-flow-p{position:absolute;z-index:2;transform:translate(-50%,-50%);padding:6px 12px;border-radius:999px;background:#16102C;color:#fff;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums;box-shadow:0 8px 18px -8px rgba(22,16,44,.6),0 0 0 3px rgba(255,255,255,.16)}
+.v4-flow-p{cursor:help;transition:background .15s,box-shadow .15s}
+.v4-flow-p:hover,.v4-flow-p.is-tip{background:#2C2158;box-shadow:0 8px 18px -8px rgba(22,16,44,.6),0 0 0 3px rgba(255,255,255,.6)}
+.v4-flow-p:focus{outline:none}
+.v4-flow-p:focus-visible{box-shadow:0 0 0 3px #fff,0 0 0 5px #7C5CFF}
+.v4-ftip{position:fixed;left:0;top:0;z-index:80;width:max-content;max-width:min(330px,calc(100vw - 16px));padding:10px 12px 11px;border-radius:12px;background:#0F1222;color:#fff;font-size:12px;line-height:1.5;box-shadow:0 14px 28px -12px rgba(15,18,34,.55);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s}
+.v4-ftip.below{transform:translateY(-4px)}
+.v4-ftip.on{opacity:1;transform:none}
+.v4-ftip b{display:block;margin-bottom:4px;font-size:12.5px;font-weight:600}
+.v4-ftip-f{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.86)}
+.v4-ftip-f span{white-space:nowrap}
+.v4-ftip-f em{font-style:normal;font-weight:700;color:#fff}
+.v4-ftip p{margin:5px 0 0;color:rgba(255,255,255,.62)}
+.v4-ftip::after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;width:10px;height:10px;border-radius:2px;background:#0F1222;transform:translateX(-50%) rotate(45deg)}
+.v4-ftip.below::after{bottom:auto;top:-5px}
+@media (prefers-reduced-motion:reduce){.v4-ftip,.v4-ftip.below{transition:none;transform:none}}
 .v4-flow-cap{margin:10px 2px 0;font-size:11.5px;line-height:1.5;color:var(--mute)}
 /* entrance: the band sweeps in along the flow, then the pills settle in one by one */
 .v4-flow.is-pre .v4-flow-art{clip-path:inset(0 100% 0 0)}
@@ -1914,6 +1929,57 @@ const HUB = (() => {
     const STOPS = (() => { const col = 1 / NS, b = 0.2 * col, st = [[0, 0]]; for (let k = 1; k < NS; k++) { if (k === GREEN_FROM || k === GOLD_FROM) st.push([k * col, k - 1], [k * col, k]); else st.push([k * col - b, k - 1], [k * col + b, k]); } st.push([1, NS - 1]); return st; })();
     const REDUCE = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     let DOT_REACH = [1, 0.8, 0.6, 0.44, 0.32, 0.22, 0.14];   // dots thin out stage by stage: a picture of the drop-off, not to scale (none reach a stage while it is 0)
+    // Hover (or tap, or Tab to) a % on the funnel to see how it's worked out: one tooltip on <body>, so the funnel's rounded,
+    // clipped box can't cut it off. FMATH[k] = [this step's number, the step before's, title, line for the first step, plain line].
+    let FMATH = [], flowTipHide = null;
+    const bindFlowTips = () => {
+      const flow = q('#v4-flow');
+      if (!flow) return;
+      let tip = document.getElementById('v4-ftip');
+      if (!tip) {
+        tip = document.createElement('div'); tip.id = 'v4-ftip'; tip.className = 'v4-ftip'; tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+        const later = () => { if (flowTipHide) flowTipHide.move(); };
+        window.addEventListener('scroll', later, { capture: true, passive: true });
+        window.addEventListener('resize', () => { if (flowTipHide) flowTipHide(); });
+        document.addEventListener('pointerdown', (e) => { if (flowTipHide && !e.target.closest('.v4-flow-p')) flowTipHide(); });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && flowTipHide) flowTipHide(); });
+      }
+      let cur = null, curKey = false, raf = 0;
+      const place = () => {
+        if (!cur) return;
+        const r = cur.getBoundingClientRect(), vw = document.documentElement.clientWidth, m = 8, cx = r.left + r.width / 2;
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        const left = Math.min(Math.max(cx - w / 2, m), Math.max(m, vw - m - w));
+        let top = r.top - h - 12, below = false;
+        if (top < m) { top = r.bottom + 12; below = true; }
+        tip.classList.toggle('below', below);
+        tip.style.left = `${left.toFixed(1)}px`; tip.style.top = `${top.toFixed(1)}px`;
+        tip.style.setProperty('--ax', `${Math.min(Math.max(cx - left, 14), w - 14).toFixed(1)}px`);
+      };
+      const hide = () => { if (cur) cur.classList.remove('is-tip'); cur = null; tip.classList.remove('on'); };
+      hide.move = () => { if (cur && !raf) raf = requestAnimationFrame(() => { raf = 0; place(); }); };
+      const show = (p, viaKey) => {
+        const k = +p.dataset.k, [num, den, title, first, plain] = FMATH[k], share = FSTEPS[k][3];
+        const f = den === null ? first : !den ? 'Nothing to compare yet: the step before is still at 0.' : `<span>${num}</span> ÷ <span>${den}</span> <span>=&nbsp;<em>${share}</em></span>`;
+        tip.innerHTML = `<b>${title}</b><div class="v4-ftip-f">${f}</div>${plain ? `<p>${plain}</p>` : ''}`;
+        if (cur && cur !== p) cur.classList.remove('is-tip');
+        cur = p; curKey = !!viaKey; p.classList.add('is-tip'); tip.classList.add('on');
+        place();
+      };
+      flowTipHide = hide;
+      flow.querySelectorAll('.v4-flow-p').forEach((p) => {
+        let lastType = 'mouse', tapWas = false;   // a mouse shows it on hover; a tap opens and closes it; Tab, Enter or Space for the keyboard
+        const keyFocus = () => { try { return p.matches(':focus-visible'); } catch (e) { return false; } };
+        p.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(p, false); });
+        p.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && cur === p && !curKey) hide(); });
+        p.addEventListener('pointerdown', (e) => { lastType = e.pointerType || 'mouse'; tapWas = cur === p; });
+        p.addEventListener('click', () => { if (lastType !== 'mouse') { if (tapWas) hide(); else show(p, false); } });
+        p.addEventListener('focus', () => { if (keyFocus()) show(p, true); });
+        p.addEventListener('blur', () => { if (cur === p) hide(); });
+        p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (cur === p) hide(); else show(p, true); } });
+      });
+    };
     let FSTEPS = [], flowGeo = null, flowSeen = false, flowVisible = false, flowRaf = 0, flowLast = 0, flowDots = [];
     // gold coins that flow and spin through the FTD stage only (decoration for the gold stage, separate from the drop-off dots)
     let flowCoins = [], coinClock = 0;
@@ -2091,17 +2157,35 @@ const HUB = (() => {
         ['Registered with TMGM', S.joined, S.joined_tracked ? 'Sales marked them in Register with us?' : 'not recorded in the sheet yet', r6, `${r6} of qualified IBs`],
         ['First deposit (FTD)', S.ftd, S.ftd_tracked ? 'Sales marked them in FTD?' : 'not recorded in the sheet yet', r7, `${r7} of those registered`],
       ];
+      const nw = (n, one, many) => `${n0(n)} ${n === 1 ? one : many}`, every = (a, b) => n0(Math.round(a / b));
+      FMATH = [
+        [null, null, 'The starting point', `<span>${nw(LIFE.imp, 'impression', 'impressions')}</span> <span>=&nbsp;<em>100%</em></span>`, 'Each % after this shows how many moved on from the step before.'],
+        [nw(LIFE.clk, 'link click', 'link clicks'), nw(LIFE.imp, 'impression', 'impressions'), 'From impressions to link clicks', '',
+          LIFE.clk ? `About 1 click for every ${every(LIFE.imp, LIFE.clk)} times the ads were on screen.` : ''],
+        [nw(LIFE.leads, 'lead', 'leads'), nw(LIFE.clk, 'link click', 'link clicks'), 'From link clicks to leads', '',
+          LIFE.leads ? `About 1 form filled in for every ${every(LIFE.clk, LIFE.leads)} clicks.` : ''],
+        [`${n0(S.with_am)} with a salesperson`, nw(S.in_sheet, 'lead in the sheet', 'leads in the sheet'), 'From leads to a salesperson', '',
+          `Counted against the leads in the sheet, not Meta's ${n0(LIFE.leads)}.`],
+        [nw(S.confirmed_ib, 'qualified IB', 'qualified IBs'), `${n0(S.with_am)} with a salesperson`, 'From a salesperson to qualified IBs', '',
+          'Sales checked they\'re already IBs at other brokers.'],
+        [`${n0(S.joined)} registered`, nw(S.confirmed_ib, 'qualified IB', 'qualified IBs'), 'From qualified IBs to registered with TMGM', '',
+          'Leads Sales marked in Register with us?, set against the qualified IBs.'],
+        [nw(S.ftd, 'first deposit', 'first deposits'), `${n0(S.joined)} registered`, 'From registered to first deposit', '',
+          S.joined ? `${n0(S.ftd)} of the ${n0(S.joined)} who registered ${S.ftd === 1 ? 'has' : 'have'} made a first deposit.` : ''],
+      ];
+      FMATH.forEach((x, k) => { if (k && !(k === 1 ? LIFE.imp : k === 2 ? LIFE.clk : k === 3 ? S.in_sheet : k === 4 ? S.with_am : k === 5 ? S.confirmed_ib : S.joined)) x[1] = 0; });
       const halo = (h) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},.16)`;
       const pre = !REDUCE && 'IntersectionObserver' in window;
       q('#v4-fun').innerHTML = `<div class="v4-ch"><div><h3 class="v4-t">From impression to IB</h3><p class="v4-st">Whole campaign, Sales as at ${esc(S.as_at)}</p></div><span class="v4-tag">All dates</span></div>`
         + `<div class="v4-flow${pre ? ' is-pre' : ''}" id="v4-flow" style="--ns:${FSTEPS.length}"><div class="v4-flow-h">`
         + FSTEPS.map(([l, v, d, , sr], k) => `<div class="v4-flow-c" style="--dot:${FLOW_C[k]};--halo:${halo(FLOW_C[k])}"><span class="v4-flow-k">${k === GOLD_FROM ? `<span class="v4-coin" aria-hidden="true">${I.spend}</span>` : '<i></i>'}${l}</span><b class="v4-flow-n" data-v="${v}">${n0(v)}</b><small>${d}${sr ? `<span class="v4-sr">, ${sr}</span>` : ''}</small></div>`).join('')
         + '</div><div class="v4-flow-fig"><div class="v4-flow-art"><svg aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div>'
-        + FSTEPS.map(([, , , share], k) => `<span class="v4-flow-p" aria-hidden="true" style="transition-delay:${(0.55 + k * 0.12).toFixed(2)}s">${share}</span>`).join('')
+        + FSTEPS.map(([l, , , share, sr], k) => `<span class="v4-flow-p" role="button" tabindex="0" data-k="${k}" aria-describedby="v4-ftip" aria-label="${esc(l)}: ${esc(sr || '100%, the starting point')}. Shows how it's worked out." style="transition-delay:${(0.55 + k * 0.12).toFixed(2)}s">${share}</span>`).join('')
         + '</div></div>'
         + `<p class="v4-flow-cap">Each % shows how many moved on from the step before. With a salesperson is out of the ${S.in_sheet} leads in the sheet; Meta counted ${LIFE.leads}.</p>`
         + `<div class="v4-note lime v4-push">${I.spark}<span><b>${S.confirmed_ib} of ${LIFE.leads}</b> leads are qualified IBs so far, about <b>${m0(LIFE.spend / S.confirmed_ib)}</b> each. ${joinedNote()} ${ftdNote()} ${S.in_sheet - S.with_am === 1 ? '1 is' : `${S.in_sheet - S.with_am} are`} still waiting for a salesperson.</span></div>`;
       drawFlow();
+      bindFlowTips();
       if (pre) {
         new IntersectionObserver((es) => es.forEach((e) => {
           flowVisible = e.isIntersecting;
