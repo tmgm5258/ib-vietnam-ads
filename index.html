@@ -151,6 +151,9 @@ svg{display:block}
 .v4-ic{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;flex:none}
 .v4-ic svg{width:16px;height:16px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .v4-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:#F2F3F7;font-size:11px;font-weight:600;color:var(--ink2);white-space:nowrap}
+/* the funnel's tag shows the picked dates (7 Dec 2026): it keeps its width and drops under the title when the card is narrow */
+#v4-fun .v4-ch{flex-wrap:wrap}
+#v4-fun .v4-ch .v4-tag{flex-shrink:0}
 .v4-kpi-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .v4-kpi-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13.5px;font-weight:500;color:var(--ink2)}
 .v4-kpi-v{margin-top:14px;font-size:31px;font-weight:600;letter-spacing:-.025em;line-height:1.1;color:var(--ink);white-space:nowrap}
@@ -1729,7 +1732,7 @@ const HUB = (() => {
 {
   const root = document.getElementById('v4d');
   if (root) {
-    const V4 = {"launch":"2026-10-07","last":"2026-12-06","budget":[["2026-10-07",30],["2026-10-09",100],["2026-10-28",120],["2026-11-03",145]],"days":[["2026-10-07",0.13,36,0,0],["2026-10-08",5.47,380,2,0],["2026-10-09",36.37,3539,25,0],["2026-10-10",81.2,7077,65,0],["2026-10-11",87.85,5400,41,1],["2026-10-12",100.63,6648,50,3],["2026-10-13",98.51,7291,55,1],["2026-10-14",87.57,6058,67,0],["2026-10-15",129.04,10750,88,2],["2026-10-16",102.22,8278,64,0],["2026-10-17",92.34,9526,74,2],["2026-10-18",103.68,8327,64,0],["2026-10-19",106.16,11452,71,1],["2026-10-20",80.58,7908,43,0],["2026-10-21",117.9,12120,68,0],["2026-10-22",95.43,10455,58,0],["2026-10-23",122.0,13802,88,1],["2026-10-24",72.82,9364,61,2],["2026-10-25",110.64,14687,91,1],["2026-10-26",94.93,13821,78,1],["2026-10-27",112.58,15213,67,1],["2026-10-28",154.87,27403,131,1],["2026-10-29",130.5,20927,110,1],["2026-10-30",110.24,20661,1059,2],["2026-10-31",83.51,11654,30,1],["2026-11-01",160.89,24969,42,1],["2026-11-02",138.99,26059,18,1],["2026-11-03",189.7,36202,29,0],["2026-11-04",152.21,32956,15,1],["2026-11-05",152.12,34388,20,1],["2026-11-06",133.66,35809,10,1],["2026-11-07",93.57,27766,7,0],["2026-11-08",161.68,42804,16,0],["2026-11-09",173.95,44831,9,0],["2026-11-10",159.84,45017,21,1],["2026-11-11",190.76,11807,69,0],["2026-11-12",13.49,1361,3,0],["2026-11-13",89.91,14628,71,0],["2026-11-14",215.27,29272,145,6],["2026-11-15",171.93,24789,130,4],["2026-11-16",143.92,23495,98,0],["2026-11-17",139.15,26245,109,2],["2026-11-18",180.85,30810,154,2],["2026-11-19",120.08,18716,94,2],["2026-11-20",135.77,18176,107,1],["2026-11-21",123.3,21929,138,4],["2026-11-22",198.0,33572,192,4],["2026-11-23",137.15,31584,159,1],["2026-11-24",166.28,113459,491,3],["2026-11-25",147.7,100545,454,1],["2026-11-26",112.79,28109,115,1],["2026-11-27",133.03,29669,135,1],["2026-11-28",118.67,28468,136,1],["2026-11-29",163.97,34537,192,2],["2026-11-30",156.21,36451,165,2],["2026-12-01",135.62,33688,163,0],["2026-12-02",132.9,30465,151,1],["2026-12-03",139.56,28431,134,2],["2026-12-04",146.04,27555,107,0],["2026-12-05",140.7,28807,124,1],["2026-12-06",175.37,36651,129,0]],"ads":[{"name":"Version 5-SIN","type":"Single image","on":true,"days":[["2026-10-14",181,110,1,0],["2026-10-15",5721,5100,34,2],["2026-10-16",5616,4737,31,0],["2026-10-17",5198,5309,42,2],["2026-10-18",6169,4832,36,0],["2026-10-19",6890,7691,37,1],["2026-10-20",6063,6072,23,0],["2026-10-21",8020,8453,38,0],["2026-10-22",6156,7707,36,0],["2026-10-23",8630,10221,57,1],["2026-10-24",4940,6871,40,0],["2026-10-25",5065,8202,39,0],["2026-10-26",4178,7215,25,0],["2026-10-27",4815,6756,29,1],["2026-10-28",7911,16440,81,1],["2026-10-29",8170,15016,75,1],["2026-10-30",4594,10507,29,0],["2026-10-31",4668,7687,20,1],["2026-11-01",9620,17334,23,1],["2026-11-02",7453,15978,9,1],["2026-11-03",10699,22042,23,0],["2026-11-04",7577,17714,8,1],["2026-11-05",8424,19676,17,1],["2026-11-06",8325,23304,6,0],["2026-11-07",6319,19537,5,0],["2026-11-08",11377,31888,8,0],["2026-11-09",12899,34678,5,0],["2026-11-10",12918,36962,14,1],["2026-11-11",16943,10371,60,0],["2026-11-12",997,1050,1,0],["2026-11-13",5249,8874,41,0],["2026-11-14",10485,12752,66,4],["2026-11-15",7475,9884,55,4],["2026-11-16",8001,12046,50,0],["2026-11-17",8268,14067,55,2],["2026-11-18",8958,12967,66,0],["2026-11-19",6053,8923,34,1],["2026-11-20",8768,10397,64,0],["2026-11-21",5993,11368,75,2],["2026-11-22",8879,14306,82,3],["2026-11-23",6479,15545,60,0],["2026-11-24",9468,97082,408,2],["2026-11-25",7803,87349,353,1],["2026-11-26",7475,19423,79,1],["2026-11-27",9474,21514,85,1],["2026-11-28",8842,22295,99,1],["2026-11-29",9899,21187,107,1],["2026-11-30",9782,22706,97,2],["2026-12-01",8482,22092,79,0],["2026-12-02",8137,19538,92,1],["2026-12-03",8494,17325,69,1],["2026-12-04",11554,21431,72,0],["2026-12-05",9092,19857,74,1],["2026-12-06",7490,17888,45,0]]},{"name":"CA1","type":"Carousel","on":true,"days":[["2026-10-07",7,17,0,0],["2026-10-08",489,334,1,0],["2026-10-09",813,717,7,0],["2026-10-10",3826,3196,39,0],["2026-10-11",5011,2868,29,1],["2026-10-12",7324,4681,36,3],["2026-10-13",8320,6122,50,1],["2026-10-14",6157,4488,56,0],["2026-10-15",5206,4340,45,0],["2026-10-16",3241,3016,27,0],["2026-10-17",3155,3798,27,0],["2026-10-18",3209,3116,20,0],["2026-10-19",2882,3176,25,0],["2026-10-20",1355,1394,19,0],["2026-10-21",2542,2852,19,0],["2026-10-22",3002,2519,20,0],["2026-10-23",3570,3581,31,0],["2026-10-24",2342,2493,21,2],["2026-10-25",5999,6485,52,1],["2026-10-26",5315,6606,53,1],["2026-10-27",6443,8457,38,0],["2026-10-28",7576,10963,50,0],["2026-10-29",4880,5911,35,0],["2026-10-30",6430,10154,1030,2],["2026-10-31",3683,3967,10,0],["2026-11-01",6469,7635,19,0],["2026-11-02",6446,10081,9,0],["2026-11-03",8271,14160,6,0],["2026-11-04",7644,15242,7,0],["2026-11-05",6788,14712,3,0],["2026-11-06",5041,12505,4,1],["2026-11-07",3038,8229,2,0],["2026-11-08",4791,10916,8,0],["2026-11-09",4496,10153,4,0],["2026-11-10",3066,8055,7,0],["2026-11-11",2133,1436,9,0],["2026-11-12",352,311,2,0],["2026-11-13",3742,5754,30,0],["2026-11-14",11042,16520,79,2],["2026-11-15",9718,14905,75,0],["2026-11-16",6391,11449,48,0],["2026-11-17",5647,12178,54,0],["2026-11-18",9127,17843,88,2],["2026-11-19",5955,9793,60,1],["2026-11-20",4809,7779,43,1],["2026-11-21",6337,10561,63,2],["2026-11-22",10921,19266,110,1],["2026-11-23",7236,16039,99,1],["2026-11-24",7160,16377,83,1],["2026-11-25",6967,13196,101,0],["2026-11-26",3804,8686,36,0],["2026-11-27",3829,8155,50,0],["2026-11-28",3025,6173,37,0],["2026-11-29",6498,13350,85,1],["2026-11-30",5839,13745,68,0],["2026-12-01",5080,11596,84,0],["2026-12-02",5153,10927,59,0],["2026-12-03",5462,11106,65,1],["2026-12-04",3050,6124,35,0],["2026-12-05",4978,8950,50,0],["2026-12-06",10047,18763,84,0]]},{"name":"SIN1","type":"Single image","on":false,"days":[["2026-10-07",6,19,0,0],["2026-10-08",58,46,1,0],["2026-10-09",2824,2822,18,0],["2026-10-10",4294,3881,26,0],["2026-10-11",3774,2532,12,0],["2026-10-12",2739,1967,14,0],["2026-10-13",1133,905,4,0],["2026-10-14",437,353,3,0],["2026-10-15",354,207,2,0],["2026-10-16",576,180,2,0],["2026-10-17",640,244,3,0],["2026-10-18",584,202,6,0],["2026-10-19",274,250,6,0],["2026-10-20",326,256,1,0],["2026-10-21",574,439,9,0],["2026-10-22",231,133,1,0]]},{"name":"SIN2","type":"Single image","on":false,"days":[["2026-10-14",144,100,1,0],["2026-10-15",1327,869,6,0],["2026-10-16",676,272,3,0],["2026-10-17",168,110,1,0],["2026-10-18",196,92,2,0],["2026-10-19",273,203,3,0],["2026-10-20",174,109,0,0],["2026-10-21",478,240,0,0],["2026-10-22",113,58,1,0]]},{"name":"CA2","type":"Carousel","on":false,"days":[["2026-10-13",398,264,1,0],["2026-10-14",1838,1007,6,0],["2026-10-15",296,234,1,0],["2026-10-16",113,73,1,0],["2026-10-17",73,65,1,0],["2026-10-18",210,85,0,0],["2026-10-19",297,132,0,0],["2026-10-20",140,77,0,0],["2026-10-21",176,136,2,0],["2026-10-22",41,38,0,0]]}],"sales":{"in_sheet":68,"with_am":61,"with_feedback":55,"confirmed_ib":25,"joined":5,"joined_tracked":true,"ftd":1,"ftd_tracked":true,"as_at":"7 Dec, 11:08am"},"icons":{"spend":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.1 1.7 2.8 2.1c1.7.4 2.9 1 2.9 2.2s-1.3 2.1-2.9 2.1c-1.3 0-2.5-.6-3-1.6M12 6v1.8M12 16.2V18\"/><\/svg>","leads":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.7 3 2.4 3 5.2\"/><\/svg>","tag":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12V4h8l10 10-8 8L3 12z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/><\/svg>","ib":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.8.4 3-2.7 1.4-1.5 2.6-3-.4L12 21l-1.7-1.7-3 .4-1.5-2.6-2.7-1.4.4-3-1-2.8 2.2-2 .9-2.9 3-.2z\"/><path d=\"M8.8 12.2l2.2 2.2 4.2-4.4\"/><\/svg>","chart":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/><\/svg>","pie":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 9 9h-9z\"/><path d=\"M15 3.5A9 9 0 0 1 20.5 9H15z\"/><\/svg>","funnel":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h18l-7 8.5V19l-4 2v-8.5z\"/><\/svg>","wallet":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4\"/><path d=\"M15 11h6v5h-6a2.5 2.5 0 0 1 0-5z\"/><\/svg>","eye":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>","list":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/><\/svg>","bolt":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/><\/svg>","spark":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><\/svg>","check":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/><\/svg>","chat":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z\"/><\/svg>","user":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/><\/svg>","plus":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/><\/svg>","key":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.8 12.2L20 3M16 7l3 3M14 9l2 2\"/><\/svg>"}};
+    const V4 = {"launch":"2026-10-07","last":"2026-12-06","budget":[["2026-10-07",30],["2026-10-09",100],["2026-10-28",120],["2026-11-03",145]],"leads":[["2026-10-13",1,0,0,0],["2026-10-12",1,0,0,0],["2026-10-11",1,0,0,0],["2026-10-12",1,0,0,0],["2026-10-12",1,0,0,0],["2026-10-15",1,0,0,0],["2026-10-15",1,0,0,0],["2026-10-17",1,0,0,0],["2026-10-19",1,0,0,0],["2026-10-17",1,0,0,0],["2026-10-23",1,0,0,0],["2026-10-24",1,0,0,0],["2026-10-24",1,0,0,0],["2026-10-25",1,0,0,0],["2026-10-26",1,1,0,0],["2026-10-27",1,0,0,0],["2026-10-28",1,1,0,0],["2026-10-29",1,1,0,0],["2026-11-02",1,1,0,0],["2026-11-01",1,1,0,0],["2026-10-31",1,1,0,0],["2026-10-30",1,0,0,0],["2026-10-30",1,0,0,0],["2026-11-05",1,1,0,0],["2026-11-04",1,1,0,0],["2026-11-06",1,1,0,0],["2026-11-10",1,1,0,0],["2026-11-15",1,0,0,0],["2026-11-15",1,1,1,0],["2026-11-15",1,0,0,0],["2026-11-15",1,1,0,0],["2026-11-14",1,1,0,0],["2026-11-14",1,0,0,0],["2026-11-14",1,1,0,0],["2026-11-14",1,0,0,0],["2026-11-14",1,0,0,0],["2026-11-17",1,0,0,0],["2026-11-17",1,1,0,0],["2026-11-18",1,1,1,0],["2026-11-18",1,0,1,0],["2026-11-19",1,0,0,0],["2026-11-19",1,0,0,0],["2026-11-20",1,0,0,0],["2026-11-21",1,0,0,0],["2026-11-21",1,0,0,0],["2026-11-21",1,0,0,0],["2026-11-21",1,1,0,0],["2026-11-22",1,1,1,1],["2026-11-22",1,1,0,0],["2026-11-22",1,1,0,0],["2026-11-22",1,1,0,0],["2026-11-23",1,0,0,0],["2026-11-24",1,0,0,0],["2026-11-24",1,1,0,0],["2026-11-24",1,1,0,0],["2026-11-25",1,0,1,0],["2026-11-26",1,1,0,0],["2026-11-27",1,0,0,0],["2026-11-28",1,0,0,0],["2026-11-29",1,1,0,0],["2026-11-29",1,0,0,0],["2026-11-30",0,0,0,0],["2026-11-30",0,0,0,0],["2026-12-02",0,0,0,0],["2026-12-03",0,0,0,0],["2026-12-03",0,0,0,0],["2026-12-05",0,0,0,0],["2026-12-07",0,0,0,0]],"days":[["2026-10-07",0.13,36,0,0],["2026-10-08",5.47,380,2,0],["2026-10-09",36.37,3539,25,0],["2026-10-10",81.2,7077,65,0],["2026-10-11",87.85,5400,41,1],["2026-10-12",100.63,6648,50,3],["2026-10-13",98.51,7291,55,1],["2026-10-14",87.57,6058,67,0],["2026-10-15",129.04,10750,88,2],["2026-10-16",102.22,8278,64,0],["2026-10-17",92.34,9526,74,2],["2026-10-18",103.68,8327,64,0],["2026-10-19",106.16,11452,71,1],["2026-10-20",80.58,7908,43,0],["2026-10-21",117.9,12120,68,0],["2026-10-22",95.43,10455,58,0],["2026-10-23",122.0,13802,88,1],["2026-10-24",72.82,9364,61,2],["2026-10-25",110.64,14687,91,1],["2026-10-26",94.93,13821,78,1],["2026-10-27",112.58,15213,67,1],["2026-10-28",154.87,27403,131,1],["2026-10-29",130.5,20927,110,1],["2026-10-30",110.24,20661,1059,2],["2026-10-31",83.51,11654,30,1],["2026-11-01",160.89,24969,42,1],["2026-11-02",138.99,26059,18,1],["2026-11-03",189.7,36202,29,0],["2026-11-04",152.21,32956,15,1],["2026-11-05",152.12,34388,20,1],["2026-11-06",133.66,35809,10,1],["2026-11-07",93.57,27766,7,0],["2026-11-08",161.68,42804,16,0],["2026-11-09",173.95,44831,9,0],["2026-11-10",159.84,45017,21,1],["2026-11-11",190.76,11807,69,0],["2026-11-12",13.49,1361,3,0],["2026-11-13",89.91,14628,71,0],["2026-11-14",215.27,29272,145,6],["2026-11-15",171.93,24789,130,4],["2026-11-16",143.92,23495,98,0],["2026-11-17",139.15,26245,109,2],["2026-11-18",180.85,30810,154,2],["2026-11-19",120.08,18716,94,2],["2026-11-20",135.77,18176,107,1],["2026-11-21",123.3,21929,138,4],["2026-11-22",198.0,33572,192,4],["2026-11-23",137.15,31584,159,1],["2026-11-24",166.28,113459,491,3],["2026-11-25",147.7,100545,454,1],["2026-11-26",112.79,28109,115,1],["2026-11-27",133.03,29669,135,1],["2026-11-28",118.67,28468,136,1],["2026-11-29",163.97,34537,192,2],["2026-11-30",156.21,36451,165,2],["2026-12-01",135.62,33688,163,0],["2026-12-02",132.9,30465,151,1],["2026-12-03",139.56,28431,134,2],["2026-12-04",146.04,27555,107,0],["2026-12-05",140.7,28807,124,1],["2026-12-06",175.37,36651,129,0]],"ads":[{"name":"Version 5-SIN","type":"Single image","on":true,"days":[["2026-10-14",181,110,1,0],["2026-10-15",5721,5100,34,2],["2026-10-16",5616,4737,31,0],["2026-10-17",5198,5309,42,2],["2026-10-18",6169,4832,36,0],["2026-10-19",6890,7691,37,1],["2026-10-20",6063,6072,23,0],["2026-10-21",8020,8453,38,0],["2026-10-22",6156,7707,36,0],["2026-10-23",8630,10221,57,1],["2026-10-24",4940,6871,40,0],["2026-10-25",5065,8202,39,0],["2026-10-26",4178,7215,25,0],["2026-10-27",4815,6756,29,1],["2026-10-28",7911,16440,81,1],["2026-10-29",8170,15016,75,1],["2026-10-30",4594,10507,29,0],["2026-10-31",4668,7687,20,1],["2026-11-01",9620,17334,23,1],["2026-11-02",7453,15978,9,1],["2026-11-03",10699,22042,23,0],["2026-11-04",7577,17714,8,1],["2026-11-05",8424,19676,17,1],["2026-11-06",8325,23304,6,0],["2026-11-07",6319,19537,5,0],["2026-11-08",11377,31888,8,0],["2026-11-09",12899,34678,5,0],["2026-11-10",12918,36962,14,1],["2026-11-11",16943,10371,60,0],["2026-11-12",997,1050,1,0],["2026-11-13",5249,8874,41,0],["2026-11-14",10485,12752,66,4],["2026-11-15",7475,9884,55,4],["2026-11-16",8001,12046,50,0],["2026-11-17",8268,14067,55,2],["2026-11-18",8958,12967,66,0],["2026-11-19",6053,8923,34,1],["2026-11-20",8768,10397,64,0],["2026-11-21",5993,11368,75,2],["2026-11-22",8879,14306,82,3],["2026-11-23",6479,15545,60,0],["2026-11-24",9468,97082,408,2],["2026-11-25",7803,87349,353,1],["2026-11-26",7475,19423,79,1],["2026-11-27",9474,21514,85,1],["2026-11-28",8842,22295,99,1],["2026-11-29",9899,21187,107,1],["2026-11-30",9782,22706,97,2],["2026-12-01",8482,22092,79,0],["2026-12-02",8137,19538,92,1],["2026-12-03",8494,17325,69,1],["2026-12-04",11554,21431,72,0],["2026-12-05",9092,19857,74,1],["2026-12-06",7490,17888,45,0]]},{"name":"CA1","type":"Carousel","on":true,"days":[["2026-10-07",7,17,0,0],["2026-10-08",489,334,1,0],["2026-10-09",813,717,7,0],["2026-10-10",3826,3196,39,0],["2026-10-11",5011,2868,29,1],["2026-10-12",7324,4681,36,3],["2026-10-13",8320,6122,50,1],["2026-10-14",6157,4488,56,0],["2026-10-15",5206,4340,45,0],["2026-10-16",3241,3016,27,0],["2026-10-17",3155,3798,27,0],["2026-10-18",3209,3116,20,0],["2026-10-19",2882,3176,25,0],["2026-10-20",1355,1394,19,0],["2026-10-21",2542,2852,19,0],["2026-10-22",3002,2519,20,0],["2026-10-23",3570,3581,31,0],["2026-10-24",2342,2493,21,2],["2026-10-25",5999,6485,52,1],["2026-10-26",5315,6606,53,1],["2026-10-27",6443,8457,38,0],["2026-10-28",7576,10963,50,0],["2026-10-29",4880,5911,35,0],["2026-10-30",6430,10154,1030,2],["2026-10-31",3683,3967,10,0],["2026-11-01",6469,7635,19,0],["2026-11-02",6446,10081,9,0],["2026-11-03",8271,14160,6,0],["2026-11-04",7644,15242,7,0],["2026-11-05",6788,14712,3,0],["2026-11-06",5041,12505,4,1],["2026-11-07",3038,8229,2,0],["2026-11-08",4791,10916,8,0],["2026-11-09",4496,10153,4,0],["2026-11-10",3066,8055,7,0],["2026-11-11",2133,1436,9,0],["2026-11-12",352,311,2,0],["2026-11-13",3742,5754,30,0],["2026-11-14",11042,16520,79,2],["2026-11-15",9718,14905,75,0],["2026-11-16",6391,11449,48,0],["2026-11-17",5647,12178,54,0],["2026-11-18",9127,17843,88,2],["2026-11-19",5955,9793,60,1],["2026-11-20",4809,7779,43,1],["2026-11-21",6337,10561,63,2],["2026-11-22",10921,19266,110,1],["2026-11-23",7236,16039,99,1],["2026-11-24",7160,16377,83,1],["2026-11-25",6967,13196,101,0],["2026-11-26",3804,8686,36,0],["2026-11-27",3829,8155,50,0],["2026-11-28",3025,6173,37,0],["2026-11-29",6498,13350,85,1],["2026-11-30",5839,13745,68,0],["2026-12-01",5080,11596,84,0],["2026-12-02",5153,10927,59,0],["2026-12-03",5462,11106,65,1],["2026-12-04",3050,6124,35,0],["2026-12-05",4978,8950,50,0],["2026-12-06",10047,18763,84,0]]},{"name":"SIN1","type":"Single image","on":false,"days":[["2026-10-07",6,19,0,0],["2026-10-08",58,46,1,0],["2026-10-09",2824,2822,18,0],["2026-10-10",4294,3881,26,0],["2026-10-11",3774,2532,12,0],["2026-10-12",2739,1967,14,0],["2026-10-13",1133,905,4,0],["2026-10-14",437,353,3,0],["2026-10-15",354,207,2,0],["2026-10-16",576,180,2,0],["2026-10-17",640,244,3,0],["2026-10-18",584,202,6,0],["2026-10-19",274,250,6,0],["2026-10-20",326,256,1,0],["2026-10-21",574,439,9,0],["2026-10-22",231,133,1,0]]},{"name":"SIN2","type":"Single image","on":false,"days":[["2026-10-14",144,100,1,0],["2026-10-15",1327,869,6,0],["2026-10-16",676,272,3,0],["2026-10-17",168,110,1,0],["2026-10-18",196,92,2,0],["2026-10-19",273,203,3,0],["2026-10-20",174,109,0,0],["2026-10-21",478,240,0,0],["2026-10-22",113,58,1,0]]},{"name":"CA2","type":"Carousel","on":false,"days":[["2026-10-13",398,264,1,0],["2026-10-14",1838,1007,6,0],["2026-10-15",296,234,1,0],["2026-10-16",113,73,1,0],["2026-10-17",73,65,1,0],["2026-10-18",210,85,0,0],["2026-10-19",297,132,0,0],["2026-10-20",140,77,0,0],["2026-10-21",176,136,2,0],["2026-10-22",41,38,0,0]]}],"sales":{"in_sheet":68,"with_am":61,"with_feedback":55,"confirmed_ib":25,"joined":5,"joined_tracked":true,"ftd":1,"ftd_tracked":true,"as_at":"7 Dec, 11:08am"},"icons":{"spend":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.8 9.2c-.5-.9-1.6-1.4-2.8-1.4-1.6 0-2.8.8-2.8 2s1.1 1.7 2.8 2.1c1.7.4 2.9 1 2.9 2.2s-1.3 2.1-2.9 2.1c-1.3 0-2.5-.6-3-1.6M12 6v1.8M12 16.2V18\"/><\/svg>","leads":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.7 3 2.4 3 5.2\"/><\/svg>","tag":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 12V4h8l10 10-8 8L3 12z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/><\/svg>","ib":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l2.4 1.8 3 .2.9 2.9 2.2 2-1 2.8.4 3-2.7 1.4-1.5 2.6-3-.4L12 21l-1.7-1.7-3 .4-1.5-2.6-2.7-1.4.4-3-1-2.8 2.2-2 .9-2.9 3-.2z\"/><path d=\"M8.8 12.2l2.2 2.2 4.2-4.4\"/><\/svg>","chart":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/><\/svg>","pie":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a9 9 0 1 0 9 9h-9z\"/><path d=\"M15 3.5A9 9 0 0 1 20.5 9H15z\"/><\/svg>","funnel":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h18l-7 8.5V19l-4 2v-8.5z\"/><\/svg>","wallet":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4\"/><path d=\"M15 11h6v5h-6a2.5 2.5 0 0 1 0-5z\"/><\/svg>","eye":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>","list":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/><\/svg>","bolt":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"/><\/svg>","spark":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><\/svg>","check":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/><\/svg>","chat":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 12a8 8 0 0 1-11.8 7L4 20l1.2-4.6A8 8 0 1 1 21 12z\"/><\/svg>","user":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7\"/><\/svg>","plus":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/><\/svg>","key":"<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"15\" r=\"4\"/><path d=\"M10.8 12.2L20 3M16 7l3 3M14 9l2 2\"/><\/svg>"}};
     const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     const MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const WD = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
@@ -1792,6 +1795,12 @@ const HUB = (() => {
     const monthSoFar = () => stats(later(FIRST, monthStart(LAST)), LAST).spend;
     const outlook = () => monthSoFar() + NOW_B * daysLeft;
     const LIFE = stats(FIRST, LAST);
+    // every lead in the sheet: the day it came in (Vietnam time), then 1 or 0 for salesperson, qualified IB, registered, FTD
+    const LEADS = (V4.leads || []).map(([d, am, ib, reg, ftd]) => ({ d, am, ib, reg, ftd }));
+    const salesIn = (st) => {
+      const r = LEADS.filter((x) => x.d >= st.a && x.d <= st.b);
+      return { in_sheet: r.length, with_am: sum(r, (x) => x.am), confirmed_ib: sum(r, (x) => x.ib), joined: sum(r, (x) => x.reg), ftd: sum(r, (x) => x.ftd) };
+    };
     const budgetGroups = (st) => {
       const g = [];
       st.rows.forEach((x) => { const last = g[g.length - 1]; if (last && last.b === x.b) last.n += 1; else g.push({ b: x.b, n: 1, a: x.d }); });
@@ -2054,6 +2063,7 @@ const HUB = (() => {
     // gold coins that flow and spin through the FTD stage only (decoration for the gold stage, separate from the drop-off dots)
     let flowCoins = [], coinClock = 0;
     const COIN_N = 6;
+    let coinsOn = true;   // coins only flow when the picked dates have a first deposit
     const newCoin = (born, rnd) => { const u0 = GOLD_FROM / NS; return { u: born ? u0 + rnd() * (1 - u0) * 0.96 : u0 - 0.004, vn: (rnd() + rnd() - 1) * 0.7, sp: 0.03 + rnd() * 0.016, r: 4.6 + rnd() * 2, ph: rnd() * Math.PI * 2, spin: 2.2 + rnd() * 2.2 }; };
     const ease5 = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * t * (t * (t * 6 - 15) + 10));
     // half-thickness of a band at u (0..L); it steps from one stage to the next with a smooth S-curve; lag shifts the step later
@@ -2130,7 +2140,7 @@ const HUB = (() => {
       flowDots.forEach((d) => { d.u += d.sp * dt; });
       flowDots = flowDots.filter((d) => d.u < d.end);
       coinClock += dt;
-      if (coinClock > 0.55 && flowCoins.length < COIN_N) { coinClock = 0; flowCoins.push(newCoin(false, Math.random)); }
+      if (coinsOn && coinClock > 0.55 && flowCoins.length < COIN_N) { coinClock = 0; flowCoins.push(newCoin(false, Math.random)); }
       flowCoins.forEach((k) => { k.u += k.sp * dt; k.ph += k.spin * dt; });
       flowCoins = flowCoins.filter((k) => k.u < 1);
       drawDots();
@@ -2189,7 +2199,7 @@ const HUB = (() => {
         let seed = 20261124;
         const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
         for (let i = 0; i < dotCount(); i++) flowDots.push(newDot(true, rnd));
-        for (let i = 0; i < 3; i++) flowCoins.push(newCoin(true, rnd));
+        if (coinsOn) for (let i = 0; i < 3; i++) flowCoins.push(newCoin(true, rnd));
       }
       drawDots();
       flowStart();
@@ -2198,7 +2208,7 @@ const HUB = (() => {
       const flow = q('#v4-flow');
       if (!flow) return;
       if (!flowDots.length) for (let i = 0; i < dotCount(); i++) flowDots.push(newDot(true, Math.random));
-      if (!flowCoins.length) for (let i = 0; i < COIN_N - 1; i++) flowCoins.push(newCoin(true, Math.random));
+      if (!flowCoins.length && coinsOn) for (let i = 0; i < COIN_N - 1; i++) flowCoins.push(newCoin(true, Math.random));
       flow.querySelectorAll('.v4-flow-n').forEach((b, k) => {
         const v = +b.dataset.v, t0 = performance.now() + 200 + k * 90, dur = 1100;
         b.textContent = '0';
@@ -2208,64 +2218,93 @@ const HUB = (() => {
       requestAnimationFrame(() => { flow.classList.remove('is-pre'); flow.classList.add('is-in'); });
     };
     // sign-ups with TMGM: from 27 Nov Sales marks them in the sheet's 'Register with us?' column; before that the step showed 0
-    function joinedNote(plain) { return !S.joined_tracked ? 'Sign-ups with TMGM aren\'t recorded in the sheet yet, so Registered with TMGM shows 0 for now.'
-      : S.joined ? (plain ? `${S.joined} registered with TMGM so far, about ${m0(LIFE.spend / S.joined)} each.` : `<b>${S.joined}</b> registered with TMGM so far, about <b>${m0(LIFE.spend / S.joined)}</b> each.`)
+    function joinedNote(plain, n = S.joined, spend = LIFE.spend) { return !S.joined_tracked ? 'Sign-ups with TMGM aren\'t recorded in the sheet yet, so Registered with TMGM shows 0 for now.'
+      : n ? (plain ? `${n} registered with TMGM so far, about ${m0(spend / n)} each.` : `<b>${n}</b> registered with TMGM so far, about <b>${m0(spend / n)}</b> each.`)
       : 'None has registered with TMGM yet.'; }
     // first deposits: Aaron's 'FTD?' column in the sheet (from 27 Nov)
-    function ftdNote(plain) { return !S.ftd_tracked ? '' : S.ftd ? (plain ? `${S.ftd} made a first deposit (FTD).` : `<b>${S.ftd}</b> made a first deposit (FTD).`) : 'None has made a first deposit (FTD) yet.'; }
-    const renderFunnel = () => {
-      const r2 = pc(LIFE.clk / LIFE.imp), r3 = pc(LIFE.leads / LIFE.clk);
-      const r4 = `${Math.round(S.with_am / S.in_sheet * 100)}%`, r5 = `${Math.round(S.confirmed_ib / S.with_am * 100)}%`,
-        r6 = `${S.confirmed_ib ? Math.round(S.joined / S.confirmed_ib * 100) : 0}%`, r7 = `${S.joined ? Math.round(S.ftd / S.joined * 100) : 0}%`;
-      DOT_REACH = [1, 0.8, 0.6, 0.44, 0.32, S.joined > 0 ? 0.22 : 0, S.ftd > 0 ? 0.14 : 0];
+    function ftdNote(plain, n = S.ftd) { return !S.ftd_tracked ? '' : n ? (plain ? `${n} made a first deposit (FTD).` : `<b>${n}</b> made a first deposit (FTD).`) : 'None has made a first deposit (FTD) yet.'; }
+    // the lime line under the funnel, for the chosen dates; costs are the spend on those dates ÷ the leads from them that got that far
+    const funnelNote = (st, F) => {
+      const n = st.leads || F.in_sheet, q1 = F.confirmed_ib, wait = F.in_sheet - F.with_am;
+      if (!n) return 'No leads came in on these dates.';
+      const L = [q1 ? `<b>${q1} of ${n0(n)}</b> ${q1 === 1 ? 'leads is a qualified IB' : 'leads are qualified IBs'} so far, about <b>${m0(st.spend / q1)}</b> each.`
+        : n === 1 ? 'The <b>1 lead</b> isn\'t a qualified IB yet.' : `None of the <b>${pl(n, 'lead')}</b> is a qualified IB yet.`];
+      if (q1 || F.joined) L.push(joinedNote(false, F.joined, st.spend));
+      if (F.joined || F.ftd) L.push(ftdNote(false, F.ftd));
+      if (F.in_sheet) L.push(!wait ? 'Every lead has a salesperson.' : `${wait === 1 ? '1 is' : `${wait} are`} still waiting for a salesperson.`);
+      return L.filter(Boolean).join(' ');
+    };
+    let flowIO = null;   // one watcher: it starts the sweep the first time the funnel is scrolled to, and pauses the dots off screen
+    // the funnel follows the date picker (Lucas, 7 Dec 2026): Meta's numbers for the chosen days, and Sales' steps for the leads
+    // that came in on those days (Vietnam time), counted the way the Registered and Sales feedback tabs count them
+    const renderFunnel = (st) => {
+      const F = salesIn(st), share = (a, b) => `${b ? Math.round(a / b * 100) : 0}%`;
+      const r2 = st.imp ? pc(st.clk / st.imp) : '0%', r3 = st.clk ? pc(st.leads / st.clk) : '0%';
+      const r4 = share(F.with_am, F.in_sheet), r5 = share(F.confirmed_ib, F.with_am), r6 = share(F.joined, F.confirmed_ib), r7 = share(F.ftd, F.joined);
+      const counts = [st.imp, st.clk, st.leads, F.with_am, F.confirmed_ib, F.joined, F.ftd];
+      let open = true;
+      DOT_REACH = [1, 0.8, 0.6, 0.44, 0.32, 0.22, 0.14].map((v, k) => ((open = open && counts[k] > 0) ? v : 0));
       FSTEPS = [
-        ['Impressions', LIFE.imp, 'times the ads were on screen', '100%', ''],
-        ['Link clicks', LIFE.clk, 'clicks on the ads', r2, `${r2} of impressions`],
-        ['Leads', LIFE.leads, 'forms filled in', r3, `${r3} of link clicks`],
-        ['With a salesperson', S.with_am, 'leads given to a salesperson', r4, `${r4} of the ${S.in_sheet} leads in the sheet`],
-        ['Qualified IBs', S.confirmed_ib, 'Sales checked they\'re already IBs at other brokers', r5, `${r5} of those with a salesperson`],
-        ['Registered with TMGM', S.joined, S.joined_tracked ? 'Sales marked them in Register with us?' : 'not recorded in the sheet yet', r6, `${r6} of qualified IBs`],
-        ['First deposit (FTD)', S.ftd, S.ftd_tracked ? 'Sales marked them in FTD?' : 'not recorded in the sheet yet', r7, `${r7} of those registered`],
+        ['Impressions', st.imp, 'times the ads were on screen', '100%', ''],
+        ['Link clicks', st.clk, 'clicks on the ads', r2, `${r2} of impressions`],
+        ['Leads', st.leads, 'forms filled in', r3, `${r3} of link clicks`],
+        ['With a salesperson', F.with_am, 'leads given to a salesperson', r4, `${r4} of the ${F.in_sheet} leads in the sheet`],
+        ['Qualified IBs', F.confirmed_ib, 'Sales checked they\'re already IBs at other brokers', r5, `${r5} of those with a salesperson`],
+        ['Registered with TMGM', F.joined, S.joined_tracked ? 'Sales marked them in Register with us?' : 'not recorded in the sheet yet', r6, `${r6} of qualified IBs`],
+        ['First deposit (FTD)', F.ftd, S.ftd_tracked ? 'Sales marked them in FTD?' : 'not recorded in the sheet yet', r7, `${r7} of those registered`],
       ];
       const nw = (n, one, many) => `${n0(n)} ${n === 1 ? one : many}`, every = (a, b) => n0(Math.round(a / b));
       FMATH = [
-        [null, null, 'The starting point', `<span>${nw(LIFE.imp, 'impression', 'impressions')}</span> <span>=&nbsp;<em>100%</em></span>`, 'Each % after this shows how many moved on from the step before.'],
-        [nw(LIFE.clk, 'link click', 'link clicks'), nw(LIFE.imp, 'impression', 'impressions'), 'From impressions to link clicks', '',
-          LIFE.clk ? `About 1 click for every ${every(LIFE.imp, LIFE.clk)} times the ads were on screen.` : ''],
-        [nw(LIFE.leads, 'lead', 'leads'), nw(LIFE.clk, 'link click', 'link clicks'), 'From link clicks to leads', '',
-          LIFE.leads ? `About 1 form filled in for every ${every(LIFE.clk, LIFE.leads)} clicks.` : ''],
-        [`${n0(S.with_am)} with a salesperson`, nw(S.in_sheet, 'lead in the sheet', 'leads in the sheet'), 'From leads to a salesperson', '',
-          `Counted against the leads in the sheet, not Meta's ${n0(LIFE.leads)}.`],
-        [nw(S.confirmed_ib, 'qualified IB', 'qualified IBs'), `${n0(S.with_am)} with a salesperson`, 'From a salesperson to qualified IBs', '',
+        [null, null, 'The starting point', `<span>${nw(st.imp, 'impression', 'impressions')}</span> <span>=&nbsp;<em>100%</em></span>`, 'Each % after this shows how many moved on from the step before.'],
+        [nw(st.clk, 'link click', 'link clicks'), nw(st.imp, 'impression', 'impressions'), 'From impressions to link clicks', '',
+          st.clk ? `About 1 click for every ${every(st.imp, st.clk)} times the ads were on screen.` : ''],
+        [nw(st.leads, 'lead', 'leads'), nw(st.clk, 'link click', 'link clicks'), 'From link clicks to leads', '',
+          st.leads ? `About 1 form filled in for every ${every(st.clk, st.leads)} clicks.` : ''],
+        [`${n0(F.with_am)} with a salesperson`, nw(F.in_sheet, 'lead in the sheet', 'leads in the sheet'), 'From leads to a salesperson', '',
+          `Counted against the leads in the sheet that came in on these dates, not Meta's ${n0(st.leads)}.`],
+        [nw(F.confirmed_ib, 'qualified IB', 'qualified IBs'), `${n0(F.with_am)} with a salesperson`, 'From a salesperson to qualified IBs', '',
           'Sales checked they\'re already IBs at other brokers.'],
-        [`${n0(S.joined)} registered`, nw(S.confirmed_ib, 'qualified IB', 'qualified IBs'), 'From qualified IBs to registered with TMGM', '',
+        [`${n0(F.joined)} registered`, nw(F.confirmed_ib, 'qualified IB', 'qualified IBs'), 'From qualified IBs to registered with TMGM', '',
           'Leads Sales marked in Register with us?, set against the qualified IBs.'],
-        [nw(S.ftd, 'first deposit', 'first deposits'), `${n0(S.joined)} registered`, 'From registered to first deposit', '',
-          S.joined ? `${n0(S.ftd)} of the ${n0(S.joined)} who registered ${S.ftd === 1 ? 'has' : 'have'} made a first deposit.` : ''],
+        [nw(F.ftd, 'first deposit', 'first deposits'), `${n0(F.joined)} registered`, 'From registered to first deposit', '',
+          F.joined ? `${n0(F.ftd)} of the ${n0(F.joined)} who registered ${F.ftd === 1 ? 'has' : 'have'} made a first deposit.` : ''],
       ];
-      FMATH.forEach((x, k) => { if (k && !(k === 1 ? LIFE.imp : k === 2 ? LIFE.clk : k === 3 ? S.in_sheet : k === 4 ? S.with_am : k === 5 ? S.confirmed_ib : S.joined)) x[1] = 0; });
+      FMATH.forEach((x, k) => { if (k && !(k === 1 ? st.imp : k === 2 ? st.clk : k === 3 ? F.in_sheet : k === 4 ? F.with_am : k === 5 ? F.confirmed_ib : F.joined)) x[1] = 0; });
       const halo = (h) => `rgba(${parseInt(h.slice(1, 3), 16)},${parseInt(h.slice(3, 5), 16)},${parseInt(h.slice(5, 7), 16)},.16)`;
-      const pre = !REDUCE && 'IntersectionObserver' in window;
-      q('#v4-fun').innerHTML = `<div class="v4-ch"><div><h3 class="v4-t">From impression to IB</h3><p class="v4-st">Whole campaign, Sales as at ${esc(S.as_at)}</p></div><span class="v4-tag">All dates</span></div>`
-        + `<div class="v4-flow${pre ? ' is-pre' : ''}" id="v4-flow" style="--ns:${FSTEPS.length}"><div class="v4-flow-h">`
+      // the first draw waits to sweep in until it's scrolled to; new dates after that redraw it in place
+      const first = !flowSeen, pre = first && !REDUCE && 'IntersectionObserver' in window;
+      if (flowIO) flowIO.disconnect();
+      if (flowTipHide) flowTipHide();
+      flowDots = []; flowCoins = []; coinsOn = F.ftd > 0;
+      q('#v4-fun').innerHTML = `<div class="v4-ch"><div><h3 class="v4-t">From impression to IB</h3><p class="v4-st">Ads and leads on these dates, Sales as at ${esc(S.as_at)}</p></div><span class="v4-tag" id="v4-fun-tag">${esc(span(st.a, st.b, true))}</span></div>`
+        + `<div class="v4-flow${pre ? ' is-pre' : first || REDUCE ? '' : ' is-in'}" id="v4-flow" style="--ns:${FSTEPS.length}"><div class="v4-flow-h">`
         + FSTEPS.map(([l, v, d, , sr], k) => `<div class="v4-flow-c" style="--dot:${FLOW_C[k]};--halo:${halo(FLOW_C[k])}"><span class="v4-flow-k">${k === GOLD_FROM ? `<span class="v4-coin" aria-hidden="true">${I.spend}</span>` : '<i></i>'}${l}</span><b class="v4-flow-n" data-v="${v}">${n0(v)}</b><small>${d}${sr ? `<span class="v4-sr">, ${sr}</span>` : ''}</small></div>`).join('')
         + '</div><div class="v4-flow-fig"><div class="v4-flow-art"><svg aria-hidden="true"></svg><canvas aria-hidden="true"></canvas></div>'
         + FSTEPS.map(([l, , , share, sr], k) => `<span class="v4-flow-p" role="button" tabindex="0" data-k="${k}" aria-describedby="v4-ftip" aria-label="${esc(l)}: ${esc(sr || '100%, the starting point')}. Shows how it's worked out." style="transition-delay:${(0.55 + k * 0.12).toFixed(2)}s">${share}</span>`).join('')
         + '</div></div>'
-        + `<p class="v4-flow-cap">Each % shows how many moved on from the step before. With a salesperson is out of the ${S.in_sheet} leads in the sheet; Meta counted ${LIFE.leads}.</p>`
-        + `<div class="v4-note lime v4-push">${I.spark}<span><b>${S.confirmed_ib} of ${LIFE.leads}</b> leads are qualified IBs so far, about <b>${m0(LIFE.spend / S.confirmed_ib)}</b> each. ${joinedNote()} ${ftdNote()} ${S.in_sheet - S.with_am === 1 ? '1 is' : `${S.in_sheet - S.with_am} are`} still waiting for a salesperson.</span></div>`;
+        + `<p class="v4-flow-cap">Each % shows how many moved on from the step before. With a salesperson is out of the ${F.in_sheet} leads in the sheet that came in on these dates; Meta counted ${st.leads}.</p>`
+        + `<div class="v4-note lime v4-push">${I.spark}<span>${funnelNote(st, F)}</span></div>`;
       drawFlow();
       bindFlowTips();
       if (pre) {
-        new IntersectionObserver((es) => es.forEach((e) => {
+        if (!flowIO) flowIO = new IntersectionObserver((es) => es.forEach((e) => {
           flowVisible = e.isIntersecting;
           if (flowVisible && !flowSeen) { flowSeen = true; playFlowIn(); }
           flowStart();
-        }), { threshold: 0.2 }).observe(q('#v4-flow'));
-      } else {
+        }), { threshold: 0.2 });
+        flowIO.observe(q('#v4-flow'));
+      } else if (first) {
         flowSeen = true; flowVisible = true;
         if (!REDUCE) playFlowIn();
         flowStart();
+      } else {
+        // new dates after the sweep: fill the band for the new numbers at once, and keep pausing it off screen
+        if (!REDUCE) {
+          for (let i = 0; i < dotCount(); i++) flowDots.push(newDot(true, Math.random));
+          if (coinsOn) for (let i = 0; i < COIN_N - 1; i++) flowCoins.push(newCoin(true, Math.random));
+          drawDots();
+        }
+        if (flowIO) flowIO.observe(q('#v4-flow')); else flowStart();
       }
     };
 
@@ -2361,6 +2400,7 @@ const HUB = (() => {
       drawPerf();
       renderImp(cur, p);
       renderTable(cur, ads);
+      renderFunnel(cur);
       copyBtn.dataset.text = `Vietnam IB ads, ${label}\n` + summary(cur, p).map((t, i) => `${i + 1}. ${t}`).join('\n');
     };
 
@@ -2462,7 +2502,6 @@ const HUB = (() => {
       else done(false);
     });
 
-    renderFunnel();
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawFlow());
     let raf = 0;
     if ('ResizeObserver' in window) {
