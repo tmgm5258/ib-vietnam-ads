@@ -1934,7 +1934,7 @@ const HUB = (() => {
       q('#v4-k5').innerHTML = kpi('Cost per FTD', 'wallet', F.ftd ? m2(st.spend / F.ftd) : '–',
         F.ftd ? `<span>${m2(st.spend)} ÷ ${pl(F.ftd, 'FTD')}</span>` : none('no FTD from these dates yet'));
       q('#v4-k6').innerHTML = kpi('Lead to registration rate', 'funnel', st.leads ? (F.joined / st.leads * 100).toFixed(1) + '%' : '–',
-        st.leads ? `<span>${F.joined} of ${pl(st.leads, 'lead')} registered</span>` : none(''));
+        st.leads ? `<span>${F.joined} registered ÷ ${pl(st.leads, 'lead')}</span>` : none(''));
     };
 
     const nice = (v) => {
